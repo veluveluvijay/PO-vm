@@ -1,0 +1,593 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Velu Manoharan // Cybersecurity Student</title>
+  <meta name="description" content="Velu Manoharan — M.S. Cybersecurity student at DePaul University seeking internships in security engineering, SOC analysis, and GRC." />
+  <meta name="author" content="Velu Manoharan" />
+  <meta name="copyright" content="© 2026 Velu Manoharan. All Rights Reserved." />
+  <meta name="theme-color" content="#060912" />
+  <meta name="robots" content="index, follow" />
+
+  <!-- Open Graph / Social -->
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="Velu Manoharan // Cybersecurity Student" />
+  <meta property="og:description" content="M.S. Cybersecurity candidate at DePaul University. Seeking internships in security engineering, SOC, and GRC." />
+  <meta property="og:image" content="profile.jpg" />
+
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' fill='%23060912'/%3E%3Ctext x='50' y='62' text-anchor='middle' font-family='monospace' font-size='38' font-weight='700' fill='%2300d4ff'%3EVM%3C/text%3E%3C/svg%3E" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@300;400;500;700&family=Syne:wght@500;700;800&family=Fraunces:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- Matrix rain background canvas -->
+  <canvas id="matrix-canvas" aria-hidden="true"></canvas>
+
+  <!-- Scanline overlay -->
+  <div class="scanlines" aria-hidden="true"></div>
+  <div class="grain" aria-hidden="true"></div>
+
+  <!-- Custom cursor -->
+  <div class="cursor-dot" id="cursor-dot" aria-hidden="true"></div>
+  <div class="cursor-ring" id="cursor-ring" aria-hidden="true"></div>
+
+  <!-- Boot loader -->
+  <div class="boot-loader" id="boot-loader">
+    <div class="boot-content">
+      <div class="boot-line">> INITIALIZING SECURE CHANNEL...</div>
+      <div class="boot-line">> ESTABLISHING TLS 1.3 HANDSHAKE...</div>
+      <div class="boot-line">> VERIFYING CERTIFICATE CHAIN... <span class="ok">[OK]</span></div>
+      <div class="boot-line">> DECRYPTING PAYLOAD<span class="cursor-blink">_</span></div>
+      <div class="boot-progress"><div class="boot-progress-bar"></div></div>
+    </div>
+  </div>
+
+  <!-- NAVIGATION -->
+  <nav class="nav">
+    <div class="nav-brand">
+      <span class="nav-logo">[VM]</span>
+      <span class="nav-status">
+        <span class="status-dot"></span>
+        SECURE_CONN
+      </span>
+    </div>
+    <ul class="nav-links">
+      <li><a href="#about" data-num="01">about</a></li>
+      <li><a href="#stack" data-num="02">stack</a></li>
+      <li><a href="#experience" data-num="03">experience</a></li>
+      <li><a href="#projects" data-num="04">projects</a></li>
+      <li><a href="#contact" data-num="05">contact</a></li>
+    </ul>
+    <div class="nav-time" id="nav-time">--:--:-- UTC</div>
+  </nav>
+
+  <!-- HERO -->
+  <section class="hero" id="hero">
+    <div class="hero-grid">
+      <div class="hero-left">
+        <div class="hero-tag reveal">
+          <span class="tag-bracket">[</span>
+          <span class="tag-label">status</span>
+          <span class="tag-sep">::</span>
+          <span class="tag-value">seeking_internship_2026</span>
+          <span class="tag-bracket">]</span>
+        </div>
+
+        <h1 class="hero-title">
+          <span class="title-line reveal">Velu</span>
+          <span class="title-line reveal italic">Manoharan</span>
+        </h1>
+
+        <p class="hero-sub reveal">
+          Cybersecurity student at DePaul University building toward a career in
+          security engineering. Five years of infrastructure experience sharpened
+          for the next chapter — actively seeking 2026 internships.
+        </p>
+
+        <div class="hero-actions reveal">
+          <a class="btn btn-primary" href="#projects">
+            <span>view.dossier</span>
+            <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 5l7 7-7 7"/></svg>
+          </a>
+          <a class="btn btn-ghost" href="#contact">
+            <span>open.channel</span>
+          </a>
+        </div>
+
+        <div class="hero-meta reveal">
+          <div class="meta-item">
+            <div class="meta-label">LOCATION</div>
+            <div class="meta-value">Chicago, IL · 41.8781°N</div>
+          </div>
+          <div class="meta-item">
+            <div class="meta-label">STATUS</div>
+            <div class="meta-value"><span class="pulse-dot"></span> Open to internships</div>
+          </div>
+          <div class="meta-item">
+            <div class="meta-label">GPA</div>
+            <div class="meta-value">3.75 / 4.00</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="hero-right">
+        <!-- Photo with cyber HUD frame -->
+        <div class="photo-frame">
+          <!-- Corner brackets -->
+          <span class="corner corner-tl"></span>
+          <span class="corner corner-tr"></span>
+          <span class="corner corner-bl"></span>
+          <span class="corner corner-br"></span>
+
+          <!-- Scan line -->
+          <div class="scan-line" aria-hidden="true"></div>
+
+          <!-- Photo -->
+          <div class="photo-wrap">
+            <img src="profile.jpg" alt="Velu Manoharan — Cybersecurity Student at DePaul University" loading="eager" />
+            <div class="photo-overlay" aria-hidden="true"></div>
+          </div>
+
+          <!-- HUD data tags -->
+          <div class="hud-tag hud-id">
+            <span class="hud-dot"></span>
+            <span>SUBJECT_IDENTIFIED</span>
+          </div>
+          <div class="hud-tag hud-name">
+            <div class="hud-label">NAME</div>
+            <div class="hud-val">V. MANOHARAN</div>
+          </div>
+          <div class="hud-tag hud-role">
+            <div class="hud-label">ROLE</div>
+            <div class="hud-val">SEC_STUDENT</div>
+          </div>
+          <div class="hud-tag hud-clear">
+            <div class="hud-label">CLEARANCE</div>
+            <div class="hud-val">LEVEL_03</div>
+          </div>
+        </div>
+
+        <!-- Floating data badges -->
+        <div class="badge badge-1">
+          <div class="badge-label">GPA</div>
+          <div class="badge-value">3.75<span>/4</span></div>
+        </div>
+        <div class="badge badge-2">
+          <div class="badge-label">ENDPOINTS</div>
+          <div class="badge-value">500<span>+</span></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="hero-marquee">
+      <div class="marquee-track">
+        <span>NIST CSF 2.0</span><span>•</span>
+        <span>ISO 27001</span><span>•</span>
+        <span>SOX</span><span>•</span>
+        <span>COBIT</span><span>•</span>
+        <span>ZERO TRUST</span><span>•</span>
+        <span>SIEM</span><span>•</span>
+        <span>ENDPOINT SECURITY</span><span>•</span>
+        <span>NETWORK HARDENING</span><span>•</span>
+        <span>INCIDENT RESPONSE</span><span>•</span>
+        <span>NIST CSF 2.0</span><span>•</span>
+        <span>ISO 27001</span><span>•</span>
+        <span>SOX</span><span>•</span>
+        <span>COBIT</span><span>•</span>
+        <span>ZERO TRUST</span><span>•</span>
+        <span>SIEM</span><span>•</span>
+        <span>ENDPOINT SECURITY</span><span>•</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- ABOUT -->
+  <section class="section about-section" id="about">
+    <div class="section-header">
+      <div class="section-num">01 //</div>
+      <h2 class="section-title">About<span class="italic"> the operator</span></h2>
+    </div>
+
+    <div class="about-grid">
+      <div class="about-bio">
+        <p class="lead">
+          I'm a cybersecurity student with a builder's instinct and a defender's
+          mindset. Five years of hands-on infrastructure work taught me that
+          security isn't a layer you bolt on — it's the way you architect everything
+          from the first VLAN to the last group policy.
+        </p>
+        <p>
+          Currently pursuing an M.S. in Cybersecurity (Networking & Infrastructure)
+          at DePaul University, where I serve as <strong>Vice President of the ISACA
+          Student Organization</strong> and a <strong>CDM Graduate Ambassador</strong>.
+          My coursework and projects span endpoint defense, network segmentation,
+          identity hardening, and governance frameworks including NIST CSF 2.0,
+          ISO 27001, and SOX.
+        </p>
+        <p>
+          Outside class, I write PowerShell that provisions 100+ AD users in one
+          breath, automate Intune deployments, and build small Python tools that
+          remind me why I fell into this field. Actively looking for an internship
+          where I can contribute, learn fast, and grow.
+        </p>
+      </div>
+
+      <aside class="about-card">
+        <div class="card-header">
+          <span class="card-chip"></span>
+          <span>EDUCATION_LOG</span>
+        </div>
+        <ul class="edu-list">
+          <li>
+            <div class="edu-year">2027</div>
+            <div class="edu-info">
+              <strong>M.S. Cybersecurity</strong>
+              <span>DePaul University · Networking & Infrastructure</span>
+              <em>GPA 3.75</em>
+            </div>
+          </li>
+          <li>
+            <div class="edu-year">2023</div>
+            <div class="edu-info">
+              <strong>MBA · Project Management</strong>
+              <span>Bharathiar University</span>
+            </div>
+          </li>
+          <li>
+            <div class="edu-year">2018</div>
+            <div class="edu-info">
+              <strong>B.Sc. Computer Science</strong>
+              <span>Dr. GR Damodaran College of Science</span>
+            </div>
+          </li>
+        </ul>
+
+        <div class="card-divider"></div>
+
+        <div class="card-header">
+          <span class="card-chip"></span>
+          <span>CERTIFICATIONS</span>
+        </div>
+        <ul class="cert-list">
+          <li>Microsoft Azure Stack Hub Operator Associate</li>
+          <li>MS-500 · Security Administrator</li>
+          <li>AZ-104 · Azure Administrator</li>
+        </ul>
+      </aside>
+    </div>
+  </section>
+
+  <!-- STACK / SKILLS -->
+  <section class="section stack-section" id="stack">
+    <div class="section-header">
+      <div class="section-num">02 //</div>
+      <h2 class="section-title">Tech<span class="italic"> stack</span></h2>
+    </div>
+
+    <div class="stack-grid">
+      <div class="stack-card" data-cat="net">
+        <div class="stack-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+            <circle cx="12" cy="12" r="10"/>
+            <path d="M2 12h20M12 2a15 15 0 0 1 0 20M12 2a15 15 0 0 0 0 20"/>
+          </svg>
+        </div>
+        <h3>Network &amp; Security</h3>
+        <ul>
+          <li>VLAN · DMZ · Firewalls</li>
+          <li>CrowdStrike · Sentinel SIEM</li>
+          <li>ACLs · Site-to-Site VPN</li>
+          <li>ZTNA via Cloudflare</li>
+        </ul>
+      </div>
+
+      <div class="stack-card featured" data-cat="cloud">
+        <div class="stack-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+            <path d="M18 10h-1.26A8 8 0 1 0 9 20h9a5 5 0 0 0 0-10z"/>
+          </svg>
+        </div>
+        <h3>Cloud &amp; Systems</h3>
+        <ul>
+          <li>Windows 10/11 · macOS · Linux</li>
+          <li>Microsoft Server · On-Prem AD</li>
+          <li>Azure AD · Intune</li>
+          <li>Hybrid identity management</li>
+        </ul>
+      </div>
+
+      <div class="stack-card" data-cat="code">
+        <div class="stack-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+            <path d="M16 18l6-6-6-6M8 6l-6 6 6 6"/>
+          </svg>
+        </div>
+        <h3>Code &amp; Tools</h3>
+        <ul>
+          <li>PowerShell (100+ AD users)</li>
+          <li>Python (Cert · RSA Crypto)</li>
+          <li>Cisco Packet Tracer</li>
+          <li>Google Workspace Security</li>
+        </ul>
+      </div>
+
+      <div class="stack-card" data-cat="frame">
+        <div class="stack-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+            <rect x="3" y="3" width="18" height="18" rx="2"/>
+            <path d="M3 9h18M9 21V9"/>
+          </svg>
+        </div>
+        <h3>Frameworks</h3>
+        <ul>
+          <li>NIST CSF 2.0</li>
+          <li>ISO 27001</li>
+          <li>COBIT</li>
+          <li>SOX Compliance</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- EXPERIENCE -->
+  <section class="section experience-section" id="experience">
+    <div class="section-header">
+      <div class="section-num">03 //</div>
+      <h2 class="section-title">Experience<span class="italic"> log</span></h2>
+    </div>
+
+    <div class="timeline">
+      <div class="timeline-item">
+        <div class="timeline-marker">
+          <span class="marker-dot"></span>
+          <span class="marker-line"></span>
+        </div>
+        <div class="timeline-content">
+          <div class="exp-header">
+            <div>
+              <h3>Security Intern</h3>
+              <div class="exp-org">Project Exploration · Chicago, IL</div>
+            </div>
+            <div class="exp-date">JAN 2026 — MAR 2026</div>
+          </div>
+          <p class="exp-summary">
+            Conducted risk assessment and remediation planning for a nonprofit
+            organization to strengthen their overall security posture.
+          </p>
+          <ul class="exp-bullets">
+            <li>
+              <span class="bullet-label">ENDPOINT &amp; MALWARE</span>
+              Recommended Microsoft Defender deployment with configuration hardening
+              across Google Workspace environment.
+            </li>
+            <li>
+              <span class="bullet-label">NETWORK SEGMENTATION</span>
+              Proposed segmentation strategy and firewall rule changes to restrict
+              lateral movement between subnets.
+            </li>
+            <li>
+              <span class="bullet-label">EMAIL AUTHENTICATION</span>
+              Configured SPF, DKIM, and DMARC policies to prevent spoofing and
+              strengthen domain-level authentication.
+            </li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="timeline-item">
+        <div class="timeline-marker">
+          <span class="marker-dot"></span>
+          <span class="marker-line"></span>
+        </div>
+        <div class="timeline-content">
+          <div class="exp-header">
+            <div>
+              <h3>Senior Infrastructure Engineer</h3>
+              <div class="exp-org">Korcomptenz Inc · New Jersey</div>
+            </div>
+            <div class="exp-date">AUG 2021 — SEP 2024</div>
+          </div>
+          <p class="exp-summary">
+            Owned the reliability and security of enterprise infrastructure across
+            hybrid Windows, macOS, Linux, and Azure environments for a 500+ user fleet.
+          </p>
+          <ul class="exp-bullets">
+            <li>
+              <span class="bullet-label">UPTIME</span>
+              Improved system uptime by proactively monitoring and resolving
+              infrastructure issues within strict SLA windows.
+            </li>
+            <li>
+              <span class="bullet-label">ENDPOINT DEFENSE</span>
+              Managed CrowdStrike and Sentinel across 500+ devices, preventing
+              threats and triaging alerts at scale.
+            </li>
+            <li>
+              <span class="bullet-label">RESOLUTION RATE</span>
+              Achieved 95% issue resolution rate across multi-OS environments
+              including Microsoft Server.
+            </li>
+            <li>
+              <span class="bullet-label">IDENTITY</span>
+              Managed Active Directory user accounts, GPOs, and OU structures to
+              streamline access control across hybrid environments.
+            </li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PROJECTS -->
+  <section class="section projects-section" id="projects">
+    <div class="section-header">
+      <div class="section-num">04 //</div>
+      <h2 class="section-title">Projects<span class="italic"> &amp; research</span></h2>
+    </div>
+
+    <div class="projects-grid">
+      <a href="#" class="project-card" data-id="01">
+        <div class="project-bg"></div>
+        <div class="project-id">/01</div>
+        <h3 class="project-title">Configuring ACLs</h3>
+        <p class="project-desc">
+          Configured Access Control Lists in Cisco Packet Tracer to secure
+          network segments, restrict unauthorized traffic, and improve routing
+          efficiency across simulated enterprise topology.
+        </p>
+        <div class="project-tags">
+          <span>Cisco</span><span>Networking</span><span>ACLs</span>
+        </div>
+        <div class="project-arrow">→</div>
+      </a>
+
+      <a href="#" class="project-card" data-id="02">
+        <div class="project-bg"></div>
+        <div class="project-id">/02</div>
+        <h3 class="project-title">RSA Asymmetric Encryption</h3>
+        <p class="project-desc">
+          Implemented RSA encryption in Python using the cryptography library.
+          Generated key pairs, encrypted and decrypted messages, and
+          demonstrated secure data exchange end-to-end.
+        </p>
+        <div class="project-tags">
+          <span>Python</span><span>Cryptography</span><span>RSA</span>
+        </div>
+        <div class="project-arrow">→</div>
+      </a>
+
+      <a href="#" class="project-card" data-id="03">
+        <div class="project-bg"></div>
+        <div class="project-id">/03</div>
+        <h3 class="project-title">Security Control Framework</h3>
+        <p class="project-desc">
+          Designed a Security Control Framework aligned with NIST CSF 2.0,
+          covering access controls, incident response procedures, and malware
+          prevention strategies for enterprise environments.
+        </p>
+        <div class="project-tags">
+          <span>NIST CSF</span><span>Governance</span><span>Framework</span>
+        </div>
+        <div class="project-arrow">→</div>
+      </a>
+
+      <a href="#" class="project-card" data-id="04">
+        <div class="project-bg"></div>
+        <div class="project-id">/04</div>
+        <h3 class="project-title">NIST SP 800 Series</h3>
+        <p class="project-desc">
+          Documented security best practices from the NIST SP 800 series to
+          strengthen system configuration, access control, and incident response
+          readiness for organizational deployment.
+        </p>
+        <div class="project-tags">
+          <span>NIST SP 800</span><span>Standards</span><span>Hardening</span>
+        </div>
+        <div class="project-arrow">→</div>
+      </a>
+
+      <a href="#" class="project-card wide" data-id="05">
+        <div class="project-bg"></div>
+        <div class="project-id">/05</div>
+        <h3 class="project-title">Information Security Policy Framework</h3>
+        <p class="project-desc">
+          Developed an Information Security Policy Framework defining management
+          intent, security principles, compliance requirements, and
+          organization-wide security education programs — designed for adoption
+          across cross-functional teams.
+        </p>
+        <div class="project-tags">
+          <span>Policy</span><span>Compliance</span><span>Education</span><span>Governance</span>
+        </div>
+        <div class="project-arrow">→</div>
+      </a>
+    </div>
+  </section>
+
+  <!-- CONTACT -->
+  <section class="section contact-section" id="contact">
+    <div class="contact-inner">
+      <div class="section-num">05 //</div>
+      <h2 class="contact-title">
+        Let's <span class="italic">talk</span> security.
+      </h2>
+      <p class="contact-sub">
+        Open to internship opportunities in security engineering, SOC analysis,
+        GRC, and infrastructure security. Available for Summer and Fall 2026 cohorts.
+      </p>
+
+      <div class="contact-channels">
+        <a href="mailto:velusa6@hotmail.com" class="channel">
+          <div class="channel-label">EMAIL</div>
+          <div class="channel-value">velusa6@hotmail.com →</div>
+        </a>
+        <a href="tel:+18722426541" class="channel">
+          <div class="channel-label">VOICE</div>
+          <div class="channel-value">+1 (872) 242 6541</div>
+        </a>
+        <a href="#" class="channel">
+          <div class="channel-label">LINKEDIN</div>
+          <div class="channel-value">/in/velumanoharan →</div>
+        </a>
+        <a href="#" class="channel">
+          <div class="channel-label">GITHUB</div>
+          <div class="channel-value">@velumanoharan →</div>
+        </a>
+      </div>
+
+      <div class="contact-signature">
+        <div class="sig-line">--- BEGIN PGP SIGNATURE BLOCK ---</div>
+        <div class="sig-hash">
+          0x7F4A · 9B22 · CC18 · D5E3 · 8A91 · 4F2D · E0B7 · 1A6C
+        </div>
+        <div class="sig-line">--- END PGP SIGNATURE BLOCK ---</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="footer">
+    <div class="footer-top">
+      <div class="footer-brand">
+        <span class="footer-logo">[VM]</span>
+        <span>Velu Manoharan</span>
+      </div>
+      <div class="footer-tagline">
+        Built with intent · served encrypted
+      </div>
+    </div>
+
+    <div class="footer-legal">
+      <div class="legal-block">
+        <p class="legal-heading"><strong>© 2026 Velu Manoharan. All Rights Reserved.</strong></p>
+        <p>
+          This website — including its source code, design, content, and the
+          photograph of Velu Manoharan — is the exclusive intellectual property
+          of Velu Manoharan, protected under United States copyright law and
+          international copyright treaties.
+        </p>
+        <p>
+          No part of this website may be reproduced, distributed, transmitted,
+          modified, or used in any form or by any means (electronic, mechanical,
+          AI training, or otherwise) without the prior written permission of the
+          copyright owner, except for brief quotations embodied in critical
+          reviews and certain other non-commercial uses permitted by copyright law.
+        </p>
+        <p class="legal-contact">
+          <strong>For licensing inquiries:</strong>
+          <a href="mailto:velusa6@hotmail.com">velusa6@hotmail.com</a>
+        </p>
+      </div>
+      <div class="legal-status">
+        <span class="footer-status"><span class="status-dot"></span> CONNECTION_SECURE</span>
+        <span class="footer-license">LICENSE: Proprietary · All Rights Reserved</span>
+      </div>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
